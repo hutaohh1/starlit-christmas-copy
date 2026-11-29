@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { createWorker, HttpError, MAX_PHOTOS, ownerHash, UUID, validatePhoto } from './worker.js';
+import { createWorker, MAX_PHOTOS } from './worker.js';
 
 const publicPhoto = ({ id, caption, ownerHash, createdAt }) => ({
   id, path: `photos/${id}.jpg`, caption, ownerHash, createdAt,
@@ -47,41 +47,5 @@ export class PhotoAlbum extends DurableObject {
   }
 }
 
-class SharedAlbum {
-  constructor(album) {
-    this.album = album;
-  }
-
-  manifest() {
-    return this.album.manifest();
-  }
-
-  async image(id) {
-    if (!UUID.test(id)) throw new HttpError(404, '找不到这张照片。');
-    const jpeg = await this.album.image(id);
-    if (!jpeg) throw new HttpError(404, '找不到这张照片。');
-    return new Response(jpeg, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=300' } });
-  }
-
-  async add(input, secret) {
-    const { caption, encoded } = validatePhoto(input);
-    const hash = await ownerHash(secret);
-    const jpeg = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
-    const photo = await this.album.add(caption, hash, jpeg.buffer);
-    if (!photo) throw new HttpError(409, '共享树已经挂满 64 张照片，请先摘下一张再试。');
-    return { photo };
-  }
-
-  async remove(id, secret, admin) {
-    if (!UUID.test(id)) throw new HttpError(400, '照片编号无效。');
-    const hash = admin ? null : await ownerHash(secret);
-    const status = await this.album.remove(id, hash, admin);
-    if (status === 404) throw new HttpError(status, '这张照片已经摘下。');
-    if (status === 403) throw new HttpError(status, '只能摘下自己上传的照片。');
-  }
-}
-
-export default createWorker(env => new SharedAlbum(env.ALBUM.getByName('christmas-photos')), {
-  isReady: env => Boolean(env.ALBUM),
-  health: env => ({ ready: Boolean(env.ALBUM), album: 'starlit-christmas-copy' }),
-});
+// Keep the existing Durable Object export available for deployment rollback.
+export default createWorker();

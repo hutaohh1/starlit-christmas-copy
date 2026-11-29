@@ -11,6 +11,8 @@
     "run_worker_first": ["/", "/health", "/photos", "/photos/*"]
   },
   "vars": {
+    "GITHUB_REPOSITORY": "hutaohh1/starlit-christmas-copy",
+    "ALBUM_BRANCH": "album",
     "ALLOWED_ORIGINS": "https://hutaohh1.github.io,https://starlit-christmas-copy-album.starlit-christmas.workers.dev,http://localhost:5173,http://localhost:5174"
   },
   "durable_objects": {"bindings": [{"name": "ALBUM", "class_name": "PhotoAlbum"}]},
