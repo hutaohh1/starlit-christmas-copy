@@ -1,5 +1,5 @@
 import { assetUrl } from './assets.js';
-const KEY = 'starlit-shared-photo-owner';
+const KEY = 'starlit-copy-shared-photo-owner';
 let configuration, owner, pending;
 async function fetchWithTimeout(url, options, ms) {
   const controller = new AbortController();
@@ -8,7 +8,9 @@ async function fetchWithTimeout(url, options, ms) {
   finally { clearTimeout(timer); }
 }
 const apiPath = (config, path) => config.apiUrl.replace(/\/$/, '') + path;
-const rawPath = (config, path) => `https://raw.githubusercontent.com/${config.repository}/${config.branch}/${path}`;
+const rawPath = (config, path) => config.repository && config.branch
+  ? `https://raw.githubusercontent.com/${config.repository}/${config.branch}/${path}`
+  : undefined;
 export async function sharedConfig() {
   if (!configuration) configuration = fetchWithTimeout(assetUrl('shared-config.json'), { cache: 'no-store' }, 8000).then(async response => {
     if (!response.ok) throw new Error('共享相册配置加载失败，请刷新重试。');

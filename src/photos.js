@@ -27,7 +27,7 @@ export const DEFAULT_POSTCARDS=[
 ];
 export function makePostcard(index){const photo=DEFAULT_POSTCARDS[index%DEFAULT_POSTCARDS.length];return {id:'default-'+index,src:assetUrl('postcards/'+photo.id+'.webp'),caption:photo.caption,isDefault:true};}
 let database;
-async function db(){if(database)return database;database=await new Promise((resolve,reject)=>{const request=indexedDB.open('starlit-christmas',1);request.onupgradeneeded=()=>request.result.createObjectStore('photos',{keyPath:'id'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});return database;}
+async function db(){if(database)return database;database=await new Promise((resolve,reject)=>{const request=indexedDB.open('starlit-christmas-copy',1);request.onupgradeneeded=()=>request.result.createObjectStore('photos',{keyPath:'id'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});return database;}
 export async function loadPhotos(){try{const store=(await db()).transaction('photos').objectStore('photos');return await new Promise((resolve,reject)=>{const req=store.getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}catch{return [];}}
 export async function savePhoto(photo){const database=await db();await new Promise((resolve,reject)=>{const tx=database.transaction('photos','readwrite');tx.objectStore('photos').put(photo);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
 export async function deletePhoto(id){

@@ -1,7 +1,7 @@
 const MAX_IMAGE_BYTES = 1024 * 1024;
-const MAX_PHOTOS = 64;
-const UUID = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
-class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
+export const MAX_PHOTOS = 64;
+export const UUID = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
+export class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
 const json = (value, status = 200) => new Response(JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 export async function ownerHash(secret) {
   if (!/^[a-f0-9]{64}$/i.test(secret || '')) throw new HttpError(400, '照片凭证无效，请刷新网页重试。');
@@ -101,7 +101,9 @@ export class GitHubAlbum {
     });
   }
 }
-export function createWorker(albumFactory = env => new GitHubAlbum(env)) {
+export function createWorker(albumFactory = env => new GitHubAlbum(env), options = {}) {
+  const isReady = options.isReady ?? (env => Boolean(env.GITHUB_TOKEN));
+  const health = options.health ?? (env => ({ ready: isReady(env), repository: env.GITHUB_REPOSITORY }));
   return { async fetch(request, env) {
     const url = new URL(request.url);
     if (env.ASSETS && url.pathname === '/') return env.ASSETS.fetch(new Request(new URL('/index.html', url), request));
@@ -115,12 +117,12 @@ export function createWorker(albumFactory = env => new GitHubAlbum(env)) {
       if (request.method === 'OPTIONS') response = new Response(null, { status: 204 });
       else {
         const path = url.pathname;
-        if (path === '/health' && request.method === 'GET') response = json({ ready: Boolean(env.GITHUB_TOKEN), repository: env.GITHUB_REPOSITORY });
+        if (path === '/health' && request.method === 'GET') response = json(health(env));
         else if (request.method === 'GET' && path === '/photos') response = json(await albumFactory(env).manifest());
         else if (request.method === 'GET' && path.startsWith('/photos/')) response = await albumFactory(env).image(path.slice('/photos/'.length));
         else if ((request.method === 'POST' && path === '/photos') || (request.method === 'DELETE' && path.startsWith('/photos/'))) {
           if (!origin) throw new HttpError(403, '请在圣诞树网页中操作。');
-          if (!env.GITHUB_TOKEN) throw new HttpError(503, '共享上传尚未开通，请联系网站主人。');
+          if (!isReady(env)) throw new HttpError(503, '共享上传尚未开通，请联系网站主人。');
           if (!env.UPLOAD_LIMITER) throw new HttpError(503, '共享相册保护尚未配置。');
           const limit = await env.UPLOAD_LIMITER.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' });
           if (!limit.success) throw new HttpError(429, '挂照片太快啦，请一分钟后再试。');

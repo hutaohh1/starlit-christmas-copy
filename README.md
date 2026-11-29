@@ -37,7 +37,7 @@ npm run dev
 
 摄像头只在主动点击后开启，关闭时释放摄像头。摄像头画面仅在浏览器本机处理。主动选择的照片会上传到 GitHub 公开相册；上传前按钮下方会显示「照片公开挂上 · 所有人可见」。摄像头需要 localhost 或 HTTPS；从手机访问局域网 HTTP 地址可赏树和触屏操作，开启手机手势需部署至 HTTPS。
 
-默认的 6 张冬日插画使用用户指定的 game-creator 生成，WebP 文件位于 `public/postcards`，原图与提示词位于 `artwork`。手势与渲染所需资源随网页一起发布；共享照片从 GitHub 相册加载。
+默认的 6 张冬日插画使用用户指定的 game-creator 生成，WebP 文件位于 `public/postcards`，原图与提示词位于 `artwork`。手势与渲染所需资源随网页一起发布；共享照片从本副本的独立相册加载。
 
 ## 验证与打包
 
@@ -81,9 +81,9 @@ npm run deploy
 
 ## 在线网址与共享照片
 
-- 首页：https://hutaohh1.github.io/starlit-christmas/
-- 初雪：https://hutaohh1.github.io/starlit-christmas/version-1.html
-- 星芒：https://hutaohh1.github.io/starlit-christmas/version-2.html
-- 光影：https://hutaohh1.github.io/starlit-christmas/version-3.html
+- 首页：https://hutaohh1.github.io/starlit-christmas-copy/
+- 初雪：https://hutaohh1.github.io/starlit-christmas-copy/version-1.html
+- 星芒：https://hutaohh1.github.io/starlit-christmas-copy/version-2.html
+- 光影：https://hutaohh1.github.io/starlit-christmas-copy/version-3.html
 
-共享上传已开通：访客点击「挂上我的照片」并选图，即可公开挂到所有人共用的圣诞树。图片保存在本仓库 album 分支，三版自动同步。访客无需登录。共享照片会自动出现在树上和页面的小相框中，设备无法渲染 3D 时仍可上传和查看。Cloudflare 上传接口使用仅限本仓库的加密 GitHub secret，浏览器不接触写入令牌。备用网页由同一个 Cloudflare Worker 提供，使用同一份相册。维护说明见 [backend/README.md](backend/README.md)。
+访客点击「挂上我的照片」并选图，即可上传到本副本的共享相册。三个版本共享此相册，访客无需登录。照片与原站相册分别存储。共享照片会自动出现在树上和小相框中，设备无法渲染 3D 时仍可上传和查看。备用网页由同一个 Cloudflare Worker 提供，也使用本副本的相册。维护说明见 [backend/README.md](backend/README.md)。
