@@ -1,3 +1,5 @@
 {
-  "apiUrl": "https://starlit-christmas-copy-album.starlit-christmas.workers.dev"
+  "apiUrl": "https://starlit-christmas-copy-album.starlit-christmas.workers.dev",
+  "repository": "hutaohh1/starlit-christmas-copy",
+  "branch": "album"
 }
