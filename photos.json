@@ -2,6 +2,13 @@
   "version": 1,
   "photos": [
     {
+      "id": "e5cb0c01-0b3a-4f0f-8302-de53079e2c9d",
+      "path": "photos/e5cb0c01-0b3a-4f0f-8302-de53079e2c9d.jpg",
+      "caption": "IMG_6199",
+      "ownerHash": "6f64f27b2730e32e8580b51a799c73660fb243d807bc46a95033a980d5207472",
+      "createdAt": "2026-11-29T18:04:21.788Z"
+    },
+    {
       "id": "df5a7ce7-5147-4a2e-8bab-827033e5b9b6",
       "path": "photos/df5a7ce7-5147-4a2e-8bab-827033e5b9b6.jpg",
       "caption": "3e47ae3e906c3244b02b355411f58d47",
