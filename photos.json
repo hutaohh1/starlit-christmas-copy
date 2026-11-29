@@ -1,4 +1,12 @@
 {
   "version": 1,
-  "photos": []
+  "photos": [
+    {
+      "id": "df5a7ce7-5147-4a2e-8bab-827033e5b9b6",
+      "path": "photos/df5a7ce7-5147-4a2e-8bab-827033e5b9b6.jpg",
+      "caption": "3e47ae3e906c3244b02b355411f58d47",
+      "ownerHash": "bd0a95f52ebe5b1e31b1a5d4a68cf4374aa03eb9ec05448425cc8855d22a954c",
+      "createdAt": "2026-11-29T17:21:23.246Z"
+    }
+  ]
 }
