@@ -2,6 +2,13 @@
   "version": 1,
   "photos": [
     {
+      "id": "ec4b3476-2dc9-4718-815f-ba8177c87cd7",
+      "path": "photos/ec4b3476-2dc9-4718-815f-ba8177c87cd7.jpg",
+      "caption": "Codex 图像 2026年8月24日 18_44_54",
+      "ownerHash": "4014270ab91ffef5c3434bb92442fce0016bc786c946683b703c403d372a5c92",
+      "createdAt": "2026-11-29T18:00:03.969Z"
+    },
+    {
       "id": "df5a7ce7-5147-4a2e-8bab-827033e5b9b6",
       "path": "photos/df5a7ce7-5147-4a2e-8bab-827033e5b9b6.jpg",
       "caption": "3e47ae3e906c3244b02b355411f58d47",
