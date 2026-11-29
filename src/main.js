@@ -14,6 +14,7 @@ const recentUploads=new Map(),removedSharedIds=new Set();
 let scene,mode='tree',photos=[],focusedIndex=0,toastTimeout,cameraBusy=false,cameraRequest=0,lastPinch=-Infinity,photoTarget=null,swipeAnchor=null,lastSwipe=0;
 function musicState(state){
   const active=state==='playing';
+  if (scene) scene.musicalNotes.playing = active;
   $('sound-button').innerHTML=icon(active?'sound':'mute');
   $('sound-button').setAttribute('aria-label',active?'暂停音乐':'播放本地音乐');
   $('sound-button').setAttribute('aria-pressed',String(active));
@@ -254,6 +255,7 @@ async function init() {
       onPhoto: openPhoto,
       onError: error => toast(error.message, 8000)
     });
+    scene.musicalNotes.playing = music.playing;
     if (scene.reduced) {
       $('snow-toggle').checked = false;
       $('rotate-toggle').checked = false;
