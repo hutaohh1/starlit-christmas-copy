@@ -2,6 +2,13 @@
   "version": 1,
   "photos": [
     {
+      "id": "f440f081-f84a-4b40-94e9-fdb0210bf142",
+      "path": "photos/f440f081-f84a-4b40-94e9-fdb0210bf142.jpg",
+      "caption": "上线验证 d68214c9",
+      "ownerHash": "ae518fc588963b2ecba6f63724ee024f0576746915e49695b54d155d335e66a7",
+      "createdAt": "2026-11-29T17:55:04.177Z"
+    },
+    {
       "id": "df5a7ce7-5147-4a2e-8bab-827033e5b9b6",
       "path": "photos/df5a7ce7-5147-4a2e-8bab-827033e5b9b6.jpg",
       "caption": "3e47ae3e906c3244b02b355411f58d47",
